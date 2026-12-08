@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مشروع التشفير - Cryptography</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>نظام التشفير وفك التشفير</h2>
+
+        <label>اختر الخوارزمية:</label>
+        <select id="algo" onchange="updateHint()">
+            <option value="caesar">Caesar Cipher</option>
+            <option value="affine">Affine Cipher</option>
+            <option value="vigenere">Vigenere Cipher</option>
+            <option value="hill">Hill Cipher (2x2)</option>
+            <option value="hill_affine">Hill-Affine Cipher (2x2)</option>
+        </select>
+
+        <label>النص (Plaintext / Ciphertext):</label>
+        <textarea id="text" rows="3" placeholder="أدخل النص باللغة الإنجليزية هنا..."></textarea>
+
+        <label>المفتاح (Key): <span id="keyHint" class="hint">(مثال: 3)</span></label>
+        <input type="text" id="key" placeholder="أدخل المفتاح حسب الصيغة الموضحة">
+
+        <div class="buttons">
+            <button onclick="process('encrypt')" class="btn-enc">تشفير (Encrypt)</button>
+            <button onclick="process('decrypt')" class="btn-dec">فك التشفير (Decrypt)</button>
+            <button onclick="process('ascii')" class="btn-asc">تحويل إلى ASCII</button>
+        </div>
+
+        <label>النتيجة:</label>
+        <div id="result" class="result-box">ستظهر النتيجة هنا...</div>
+    </div>
+
+    <script>
+        function updateHint() {
+            const algo = document.getElementById('algo').value;
+            const hints = {
+                caesar: "(مثال: رقم صحيح مثل 3)",
+                affine: "(مثال: رقمان a,b مثل 5,8)",
+                vigenere: "(مثال: كلمة إنجليزية مثل SECRET)",
+                hill: "(مثال: 4 أرقام للمصفوفة مثل 3,3,2,5)",
+                hill_affine: "(مثال: 4 للمصفوفة + 2 للإزاحة مثل 3,3,2,5,4,7)"
+            };
+            document.getElementById('keyHint').innerText = hints[algo];
+        }
+
+        function process(mode) {
+            const algo = document.getElementById('algo').value;
+            const text = document.getElementById('text').value;
+            const key  = document.getElementById('key').value;
+
+            const url = "/cipher?algo="+encodeURIComponent(algo)+"&mode="+encodeURIComponent(mode)+"&text="+encodeURIComponent(text)+"&key="+encodeURIComponent(key);
+
+            fetch(url)
+                .then(res => res.text())
+                .then(data => document.getElementById('result').innerText = data);
+        }
+    </script>
+</body>
+</html>

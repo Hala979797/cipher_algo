@@ -1,0 +1,73 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f5;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    margin: 0;
+}
+.card {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #34495e;
+}
+.hint {
+    font-size: 0.85em;
+    color: #7f8c8d;
+    font-weight: normal;
+}
+select, textarea, input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccd1d9;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-enc { background-color: #27ae60; }
+.btn-dec { background-color: #2980b9; }
+.btn-asc { background-color: #8e44ad; }
+button:hover { opacity: 0.9; }
+.result-box {
+    margin-top: 8px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px dashed #bdc3c7;
+    border-radius: 6px;
+    min-height: 40px;
+    font-family: monospace;
+    font-size: 16px;
+    direction: ltr;
+    text-align: left;
+    word-break: break-all;
+}
